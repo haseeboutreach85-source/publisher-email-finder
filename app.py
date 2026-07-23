@@ -16,6 +16,40 @@ from bs4 import BeautifulSoup
 
 
 APP_TITLE = "Publisher Email Finder"
+st.set_page_config(
+    page_title=APP_TITLE,
+    page_icon="📧",
+    layout="wide",
+)
+
+
+def check_password():
+    if st.session_state.get("password_correct"):
+        return True
+
+    st.title("🔒 Private Access")
+    st.write("Enter the password to access Publisher Email Finder.")
+
+    entered_password = st.text_input(
+        "Password",
+        type="password",
+        key="password_input",
+    )
+
+    if st.button("Login"):
+        correct_password = st.secrets["APP_PASSWORD"]
+
+        if entered_password == correct_password:
+            st.session_state["password_correct"] = True
+            st.rerun()
+        else:
+            st.error("Incorrect password.")
+
+    return False
+
+
+if not check_password():
+    st.stop()
 USER_AGENT = (
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
     "AppleWebKit/537.36 (KHTML, like Gecko) "
